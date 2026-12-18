@@ -1,0 +1,47 @@
+bdventas=# SELECT version();
+                                                       version
+----------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+
+bdventas=# SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'ventas'
+ORDER BY ordinal_position;
+ column_name |     data_type
+-------------+-------------------
+ id          | integer
+ idcliente   | integer
+ fecha_venta | date
+ importe     | numeric
+ estado      | character varying
+ ciudad      | character varying
+(6 rows)
+
+
+bdventas=# SELECT indexname, indexdef
+FROM pg_indexes
+WHERE tablename = 'ventas';
+  indexname  |                             indexdef
+-------------+-------------------------------------------------------------------
+ ventas_pkey | CREATE UNIQUE INDEX ventas_pkey ON public.ventas USING btree (id)
+(1 row)
+
+
+bdventas=# SELECT * FROM ventas LIMIT 5;
+SELECT MIN(fecha_venta) AS fecha_min, MAX(fecha_venta) AS fecha_max, COUNT(*) AS total_filas
+FROM ventas;
+ id | idcliente | fecha_venta | importe  |  estado   |   ciudad
+----+-----------+-------------+----------+-----------+------------
+  1 |       598 | 2026-01-01  |   901.19 | Pagada    | Culiacan
+  2 |       732 | 2025-03-14  |  2580.21 | Pendiente | Culiacan
+  3 |      1022 | 2025-11-24  | 13188.11 | Pagada    | Los Mochis
+  4 |       746 | 2026-03-17  | 11992.84 | Pendiente | Culiacan
+  5 |       875 | 2026-10-30  |  6774.33 | Pendiente | Guasave
+(5 rows)
+
+ fecha_min  | fecha_max  | total_filas
+------------+------------+-------------
+ 2025-01-01 | 2026-11-30 |       50000
+(1 row)

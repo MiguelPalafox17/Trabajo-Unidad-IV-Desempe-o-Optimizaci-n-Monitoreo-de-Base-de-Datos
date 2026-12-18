@@ -1,0 +1,96 @@
+-- Sesion A
+BDventas> db.Ventas.findOne({ _id: 1 })
+{
+  _id: 1,
+  idcliente: 74,
+  fecha_venta: ISODate('2026-03-03T00:00:00.000Z'),
+  importe: 911.9,
+  estado: 'Pagada',
+  ciudad: 'Guasave'
+}
+BDventas> db.Ventas.updateOne({ _id: 1 }, { $inc: { importe: 100 } })
+{
+BDventas> db.Ventas.findOne({ _id: 1 })
+{
+  _id: 1,
+  idcliente: 74,
+  fecha_venta: ISODate('2026-03-03T00:00:00.000Z'),
+  importe: 1011.9,
+  estado: 'Pagada',
+  ciudad: 'Guasave'
+}
+BDventas> db.Ventas.updateOne({ _id: 1 }, { $inc: { importe: 100 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+BDventas> db.Ventas.findOne({ _id: 1 })
+{
+  _id: 1,
+  idcliente: 74,
+  fecha_venta: ISODate('2026-03-03T00:00:00.000Z'),
+  importe: 1161.9,
+  estado: 'Pagada',
+  ciudad: 'Guasave'
+}
+BDventas> db.Ventas.updateOne({ _id: 1 }, { $inc: { importe: -150 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+BDventas> db.Ventas.findOne({ _id: 1 })
+{
+  _id: 1,
+  idcliente: 74,
+  fecha_venta: ISODate('2026-03-03T00:00:00.000Z'),
+  importe: 1011.9000000000001,
+  estado: 'Pagada',
+  ciudad: 'Guasave'
+}
+BDventas> db.inventario_lab.drop()
+true
+BDventas> db.inventario_lab.insertOne({ _id: 1, producto: "Articulo prueba", stock: 0 })
+{ acknowledged: true, insertedId: 1 }
+BDventas> let t0 = Date.now();
+| for (let i = 0; i < 500; i++) {
+|   db.inventario_lab.updateOne({ _id: 1 }, { $inc: { stock: 1 } });
+| }
+| print("Cliente completado en (ms):", Date.now() - t0);
+Cliente completado en (ms): 2941
+
+BDventas> db.inventario_lab.findOne({ _id: 1 })
+{ _id: 1, producto: 'Articulo prueba', stock: 1000 }
+BDventas> db.inventario_lab.drop()
+true
+
+
+-- Sesion B
+BDventas> db.Ventas.updateOne({ _id: 1 }, { $inc: { importe: 50 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+BDventas> db.Ventas.updateOne({ _id: 1 }, { $inc: { importe: 50 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+BDventas> let t0 = Date.now();
+| for (let i = 0; i < 500; i++) {
+|   db.inventario_lab.updateOne({ _id: 1 }, { $inc: { stock: 1 } });
+| }
+| print("Cliente completado en (ms):", Date.now() - t0);
+Cliente completado en (ms): 2462
+

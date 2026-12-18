@@ -1,0 +1,30 @@
+﻿============================================================
+RESPALDO MONGODB - 2026-12-17 23:31:23
+============================================================
+Contenedor        : laboratorio_02
+Base de datos     : BDventas
+Usuario / AuthDB  : admin / admin
+Estado            : EXITO
+Codigo de salida  : 0
+Duracion (s)      : 2.904
+Tamano            : 782.42 KB (801202 bytes)
+Ubicacion         : C:\Users\HP\Desktop\Laboratorio_FInal\backups\mongodb\BDventas_20261217_233123.archive.gz
+Disco Host        : 80.31 GB libres de 424.61 GB (18.91% libre)
+Disco Contenedor  : 97% libre (overlay 1055762868 20101656 981957740 3% /)
+Observaciones     : 
+
+============================================================
+RESPALDO MONGODB - 2026-12-17 23:38:24
+============================================================
+Contenedor        : laboratorio_02
+Base de datos     : BDventas
+Usuario / AuthDB  : admin / admin
+Estado            : FALLO
+Codigo de salida  : 1
+Duracion (s)      : 1.664
+Tamano            : 0 B (0 bytes)
+Ubicacion         : C:\Users\HP\Desktop\Laboratorio_FInal\backups\mongodb\BDventas_20261217_233824.archive.gz
+Disco Host        : 80.29 GB libres de 424.61 GB (18.91% libre)
+Disco Contenedor  : 97% libre (overlay 1055762868 20102012 981957384 3% /)
+Observaciones     : Error en mongodump: 2026-12-18T06:38:25.939+0000	Failed: can't create session: failed to connect to mongodb://localhost:27017/: connection() error occurred during connection handshake: auth error: unable to authenticate using mechanism "SCRAM-SHA-256": (AuthenticationFailed) Authentication failed.
+

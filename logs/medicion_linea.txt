@@ -1,0 +1,40 @@
+bdventas=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM ventas WHERE idcliente = 1022;
+                                              QUERY PLAN
+-------------------------------------------------------------------------------------------------------
+ Seq Scan on ventas  (cost=0.00..1047.00 rows=24 width=36) (actual time=0.065..92.759 rows=27 loops=1)
+   Filter: (idcliente = 1022)
+   Rows Removed by Filter: 49973
+   Buffers: shared hit=422
+ Planning Time: 0.776 ms
+ Execution Time: 93.809 ms
+(6 rows)
+
+
+bdventas=# SELECT datname, xact_commit, xact_rollback, tup_inserted, tup_updated, tup_deleted
+FROM pg_stat_database
+WHERE datname = current_database();
+ datname  | xact_commit | xact_rollback | tup_inserted | tup_updated | tup_deleted
+----------+-------------+---------------+--------------+-------------+-------------
+ bdventas |          20 |             0 |        50052 |           3 |           0
+(1 row)
+
+
+bdventas=# SELECT pid, usename, state, wait_event_type, wait_event, query
+FROM pg_stat_activity
+WHERE datname = current_database();
+ pid | usename  | state  | wait_event_type | wait_event |                             query
+-----+----------+--------+-----------------+------------+----------------------------------------------------------------
+  44 | postgres | active |                 |            | SELECT pid, usename, state, wait_event_type, wait_event, query+
+     |          |        |                 |            | FROM pg_stat_activity                                         +
+     |          |        |                 |            | WHERE datname = current_database();
+(1 row)
+
+
+bdventas=# SELECT
+  pg_size_pretty(pg_database_size(current_database())) AS tamano_bd,
+  pg_size_pretty(pg_total_relation_size('ventas')) AS tamano_tabla_ventas;
+ tamano_bd | tamano_tabla_ventas
+-----------+---------------------
+ 12 MB     | 4520 kB
+(1 row)

@@ -1,0 +1,30 @@
+﻿============================================================
+PRUEBA DE RESTAURACION - 2026-12-17 23:34:39
+============================================================
+[PostgreSQL]
+Archivo origen    : C:\Users\HP\Desktop\Laboratorio_FInal\backups\postgres\bdventas_20261217_233106.dump (636.13 KB)
+BD prueba         : bdventas_restore (eliminada tras verificar: True)
+Codigo pg_restore : 0
+Duracion (s)      : 28.081
+Filas restauradas : 50000
+Indices restaurados: idx_ventas_cliente, idx_ventas_estado_fecha, ventas_pkey
+Tamano BD prueba  : 13 MB
+
+[MongoDB]
+Archivo origen    : C:\Users\HP\Desktop\Laboratorio_FInal\backups\mongodb\BDventas_20261217_233123.archive.gz (782.42 KB)
+BD prueba         : BDventas_restore (eliminada tras verificar: True)
+Codigo mongorestore: 0
+Duracion (s)      : 12.183
+Verificacion JSON : test> {
+  docs: 50000,
+  indexes: [
+    '_id_',
+    'idx_ventas_cliente',
+    'idx_ventas_estado_fecha'
+  ],
+  totalSizeBytes: 3252224
+}
+
+test> 
+
+

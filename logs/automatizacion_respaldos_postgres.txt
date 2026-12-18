@@ -1,0 +1,45 @@
+﻿============================================================
+RESPALDO POSTGRESQL - 2026-12-17 23:31:06
+============================================================
+Contenedor        : laboratorio
+Base de datos     : bdventas
+Usuario           : postgres
+Estado            : EXITO
+Codigo de salida  : 0
+Duracion (s)      : 15.553
+Tamano            : 636.13 KB (651395 bytes)
+Ubicacion         : C:\Users\HP\Desktop\Laboratorio_FInal\backups\postgres\bdventas_20261217_233106.dump
+Disco Host        : 80.32 GB libres de 424.61 GB (18.92% libre)
+Disco Contenedor  : 97% libre (overlay 1055762868 20101652 981957744 3% /)
+Observaciones     : 
+
+============================================================
+RESPALDO POSTGRESQL - 2026-12-17 23:37:52
+============================================================
+Contenedor        : laboratorio
+Base de datos     : bdventas
+Usuario           : postgres
+Estado            : EXITO_CON_ALERTA
+Codigo de salida  : 0
+Duracion (s)      : 15.869
+Tamano            : 636.13 KB (651395 bytes)
+Ubicacion         : C:\Users\HP\Desktop\Laboratorio_FInal\backups\postgres\bdventas_20261217_233752.dump
+Disco Host        : 5.2 GB libres de 424.61 GB (8.5% libre)
+Disco Contenedor  : 97% libre (overlay 1055762868 20102008 981957388 3% /)
+Observaciones     : Espacio libre bajo en unidad C: 5.2 GB (8.5%). Umbral: >= 15% y >= 10 GB.
+
+============================================================
+RESPALDO POSTGRESQL - 2026-12-17 23:38:09
+============================================================
+Contenedor        : laboratorio
+Base de datos     : bdventas
+Usuario           : postgres
+Estado            : FALLO
+Codigo de salida  : 1
+Duracion (s)      : 13.509
+Tamano            : 0 B (0 bytes)
+Ubicacion         : C:\Users\HP\Desktop\Laboratorio_FInal\backups\postgres\bdventas_20261217_233809.dump
+Disco Host        : 80.29 GB libres de 424.61 GB (18.91% libre)
+Disco Contenedor  : 97% libre (overlay 1055762868 20102008 981957388 3% /)
+Observaciones     : Error en pg_dump: pg_dump: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "bd_inexistente_simulada" does not exist
+

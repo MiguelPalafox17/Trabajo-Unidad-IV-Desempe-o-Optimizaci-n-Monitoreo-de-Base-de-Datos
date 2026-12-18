@@ -1,0 +1,120 @@
+bdventas=# SELECT
+  pg_size_pretty(pg_database_size(current_database())) AS tamano_bd,
+  pg_size_pretty(pg_relation_size('ventas')) AS tamano_datos,
+  pg_size_pretty(pg_indexes_size('ventas')) AS tamano_indices,
+  pg_size_pretty(pg_total_relation_size('ventas')) AS tamano_total_tabla;
+ tamano_bd | tamano_datos | tamano_indices | tamano_total_tabla
+-----------+--------------+----------------+--------------------
+ 13 MB     | 3376 kB      | 2224 kB        | 5632 kB
+(1 row)
+
+
+bdventas=# SELECT state, COUNT(*) AS conexiones
+FROM pg_stat_activity
+WHERE datname = current_database()
+GROUP BY state;
+ state  | conexiones
+--------+------------
+ active |          1
+ idle   |          6
+(2 rows)
+
+
+bdventas=# SELECT
+  datname,
+  numbackends AS conexiones,
+  xact_commit,
+  xact_rollback,
+  blks_hit,
+  blks_read,
+  ROUND(blks_hit::numeric / NULLIF(blks_hit + blks_read, 0) * 100, 2) AS cache_hit_pct,
+  tup_inserted,
+  tup_updated,
+  tup_deleted,
+  deadlocks
+FROM pg_stat_database
+WHERE datname = current_database();
+
+ datname  | conexiones | xact_commit | xact_rollback | blks_hit | blks_read | cache_hit_pct | tup_inserted | tup_updated | tup_deleted | deadlocks
+----------+------------+-------------+---------------+----------+-----------+---------------+--------------+-------------+-------------+-----------
+ bdventas |          8 |        1448 |            20 |   355062 |       267 |         99.92 |        60070 |          34 |       10008 |         1
+(1 row)
+
+
+bdventas=# SELECT relname, seq_scan, idx_scan, n_live_tup, n_dead_tup, last_vacuum, last_analyze
+FROM pg_stat_user_tables
+WHERE relname = 'ventas';
+ relname | seq_scan | idx_scan | n_live_tup | n_dead_tup |          last_vacuum          |         last_analyze
+---------+----------+----------+------------+------------+-------------------------------+-------------------------------
+ ventas  |       13 |       27 |      50000 |          7 | 2026-12-16 17:25:55.868158+00 | 2026-12-16 17:25:56.026282+00
+(1 row)
+
+
+bdventas=# SELECT pid, now() - query_start AS duracion, state, wait_event_type, wait_event, query
+FROM pg_stat_activity
+WHERE datname = current_database()
+  AND state <> 'idle'
+ORDER BY duracion DESC;
+
+ pid  | duracion | state  | wait_event_type | wait_event |                                         query                             
+------+----------+--------+-----------------+------------+----------------------------------------------------------------------------------------
+ 1532 | 00:00:00 | active |                 |            | SELECT pid, now() - query_start AS duracion, state, wait_event_type, wait_event, query+
+      |          |        |                 |            | FROM pg_stat_activity                                                                 +
+      |          |        |                 |            | WHERE datname = current_database()                                                    +
+      |          |        |                 |            |   AND state <> 'idle'                                                                 +
+      |          |        |                 |            | ORDER BY duracion DESC;
+(1 row)
+
+
+bdventas=# VACUUM (VERBOSE, ANALYZE) ventas;
+INFO:  vacuuming "bdventas.public.ventas"
+INFO:  launched 1 parallel vacuum worker for index cleanup (planned: 1)
+INFO:  finished vacuuming "bdventas.public.ventas": index scans: 0
+pages: 0 removed, 422 remain, 2 scanned (0.47% of total)
+tuples: 7 removed, 50000 remain, 0 are dead but not yet removable
+removable cutoff: 898, which was 0 XIDs old when operation ended
+frozen: 1 pages from table (0.24% of total) had 14 tuples frozen
+index scan bypassed: 1 pages from table (0.24% of total) have 7 dead item identifiers
+index "ventas_pkey": pages: 153 in total, 0 newly deleted, 13 currently deleted, 13 reusable
+avg read rate: 0.000 MB/s, avg write rate: 0.992 MB/s
+buffer usage: 245 hits, 0 misses, 8 dirtied
+WAL usage: 5 records, 3 full page images, 11606 bytes
+system usage: CPU: user: 0.03 s, system: 0.02 s, elapsed: 0.06 s
+INFO:  analyzing "public.ventas"
+INFO:  "ventas": scanned 422 of 422 pages, containing 50000 live rows and 7 dead rows; 30000 rows in sample, 50000 estimated total rows
+VACUUM
+
+
+
+-- Sesion A
+bdventas=# SELECT pg_backend_pid();
+SELECT pg_sleep(8), COUNT(*) FROM ventas WHERE TO_CHAR(fecha_venta, 'YYYY-MM') = '2026-01';
+ pg_backend_pid
+----------------
+           1532
+(1 row)
+
+ pg_sleep | count
+----------+-------
+          |  2221
+(1 row)
+
+
+--Sesion B
+bdventas=# SELECT pid, now() - query_start AS duracion, state, wait_event_type, wait_event, query
+FROM pg_stat_activity
+WHERE datname = current_database()
+  AND state <> 'idle'
+ORDER BY duracion DESC;
+
+ pid  |    duracion     | state  | wait_event_type | wait_event |                                            query                   
+------+-----------------+--------+-----------------+------------+---------------------------------------------------------------------------------------------
+ 1532 | 00:00:03.188436 | active | Timeout         | PgSleep    | SELECT pg_sleep(8), COUNT(*) FROM ventas WHERE TO_CHAR(fecha_venta, 'YYYY-MM') = '2026-01';
+ 1552 | 00:00:00        | active |                 |            | SELECT pid, now() - query_start AS duracion, state, wait_event_type, wait_event, query     +
+      |                 |        |                 |            | FROM pg_stat_activity                                                                      +
+      |                 |        |                 |            | WHERE datname = current_database()                                                         +
+      |                 |        |                 |            |   AND state <> 'idle'                                                                      +
+      |                 |        |                 |            | ORDER BY duracion DESC;
+(2 rows)
+
+

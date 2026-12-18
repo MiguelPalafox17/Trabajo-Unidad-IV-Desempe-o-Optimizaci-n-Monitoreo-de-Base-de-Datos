@@ -1,0 +1,482 @@
+BDventas> db.Ventas.find({ estado: "Pagada" })
+|   .sort({ fecha_venta: -1 })
+|   .explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'BDventas.Ventas',
+    indexFilterSet: false,
+    parsedQuery: { estado: { '$eq': 'Pagada' } },
+    queryHash: 'C65139A4',
+    planCacheKey: '4B6FEE62',
+    optimizationTimeMillis: 17,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    winningPlan: {
+      stage: 'FETCH',
+      inputStage: {
+        stage: 'IXSCAN',
+        keyPattern: { estado: 1, fecha_venta: -1 },
+        indexName: 'idx_ventas_estado_fecha',
+        isMultiKey: false,
+        multiKeyPaths: { estado: [], fecha_venta: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          estado: [ '["Pagada", "Pagada"]' ],
+          fecha_venta: [ '[MaxKey, MinKey]' ]
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 35002,
+    executionTimeMillis: 136,
+    totalKeysExamined: 35002,
+    totalDocsExamined: 35002,
+    executionStages: {
+      stage: 'FETCH',
+      nReturned: 35002,
+      executionTimeMillisEstimate: 79,
+      works: 35003,
+      advanced: 35002,
+      needTime: 0,
+      needYield: 0,
+      saveState: 36,
+      restoreState: 36,
+      isEOF: 1,
+      docsExamined: 35002,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 35002,
+        executionTimeMillisEstimate: 4,
+        works: 35003,
+        advanced: 35002,
+        needTime: 0,
+        needYield: 0,
+        saveState: 36,
+        restoreState: 36,
+        isEOF: 1,
+        keyPattern: { estado: 1, fecha_venta: -1 },
+        indexName: 'idx_ventas_estado_fecha',
+        isMultiKey: false,
+        multiKeyPaths: { estado: [], fecha_venta: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          estado: [ '["Pagada", "Pagada"]' ],
+          fecha_venta: [ '[MaxKey, MinKey]' ]
+        },
+        keysExamined: 35002,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0
+      }
+    }
+  },
+  command: {
+    find: 'Ventas',
+    filter: { estado: 'Pagada' },
+    sort: { fecha_venta: -1 },
+    '$db': 'BDventas'
+  },
+  serverInfo: {
+    host: '48e88c3e059c',
+    port: 27017,
+    version: '7.0.43',
+    gitVersion: 'ef5a7d3480b59feae13d564376129fc4ceee6177'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  ok: 1
+}
+
+
+BDventas> db.Ventas.find({ estado: "Pagada" })
+|   .sort({ fecha_venta: -1 })
+|   .limit(10)
+|   .explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'BDventas.Ventas',
+    indexFilterSet: false,
+    parsedQuery: { estado: { '$eq': 'Pagada' } },
+    queryHash: 'C65139A4',
+    planCacheKey: '4B6FEE62',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    winningPlan: {
+      stage: 'LIMIT',
+      limitAmount: 10,
+      inputStage: {
+        stage: 'FETCH',
+        inputStage: {
+          stage: 'IXSCAN',
+          keyPattern: { estado: 1, fecha_venta: -1 },
+          indexName: 'idx_ventas_estado_fecha',
+          isMultiKey: false,
+          multiKeyPaths: { estado: [], fecha_venta: [] },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            estado: [ '["Pagada", "Pagada"]' ],
+            fecha_venta: [ '[MaxKey, MinKey]' ]
+          }
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 10,
+    executionTimeMillis: 0,
+    totalKeysExamined: 10,
+    totalDocsExamined: 10,
+    executionStages: {
+      stage: 'LIMIT',
+      nReturned: 10,
+      executionTimeMillisEstimate: 0,
+      works: 11,
+      advanced: 10,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      limitAmount: 10,
+      inputStage: {
+        stage: 'FETCH',
+        nReturned: 10,
+        executionTimeMillisEstimate: 0,
+        works: 10,
+        advanced: 10,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 0,
+        docsExamined: 10,
+        alreadyHasObj: 0,
+        inputStage: {
+          stage: 'IXSCAN',
+          nReturned: 10,
+          executionTimeMillisEstimate: 0,
+          works: 10,
+          advanced: 10,
+          needTime: 0,
+          needYield: 0,
+          saveState: 0,
+          restoreState: 0,
+          isEOF: 0,
+          keyPattern: { estado: 1, fecha_venta: -1 },
+          indexName: 'idx_ventas_estado_fecha',
+          isMultiKey: false,
+          multiKeyPaths: { estado: [], fecha_venta: [] },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            estado: [ '["Pagada", "Pagada"]' ],
+            fecha_venta: [ '[MaxKey, MinKey]' ]
+          },
+          keysExamined: 10,
+          seeks: 1,
+          dupsTested: 0,
+          dupsDropped: 0
+        }
+      }
+    }
+  },
+  command: {
+    find: 'Ventas',
+    filter: { estado: 'Pagada' },
+    sort: { fecha_venta: -1 },
+    limit: 10,
+    '$db': 'BDventas'
+  },
+  serverInfo: {
+    host: '48e88c3e059c',
+    port: 27017,
+    version: '7.0.43',
+    gitVersion: 'ef5a7d3480b59feae13d564376129fc4ceee6177'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  ok: 1
+}
+
+
+BDventas> db.Ventas.aggregate([{ $indexStats: {} }])
+[
+  {
+    name: 'idx_ventas_cliente',
+    key: { idcliente: 1 },
+    host: '48e88c3e059c:27017',
+    accesses: { ops: Long('0'), since: ISODate('2026-12-17T05:59:27.150Z') },
+    spec: { v: 2, key: { idcliente: 1 }, name: 'idx_ventas_cliente' }
+  },
+  {
+    name: 'idx_ventas_estado_fecha',
+    key: { estado: 1, fecha_venta: -1 },
+    host: '48e88c3e059c:27017',
+    accesses: { ops: Long('0'), since: ISODate('2026-12-17T05:59:50.721Z') },
+    spec: {
+      v: 2,
+      key: { estado: 1, fecha_venta: -1 },
+      name: 'idx_ventas_estado_fecha'
+    }
+  },
+  {
+    name: '_id_',
+    key: { _id: 1 },
+    host: '48e88c3e059c:27017',
+    accesses: { ops: Long('2'), since: ISODate('2026-12-16T15:32:41.519Z') },
+    spec: { v: 2, key: { _id: 1 }, name: '_id_' }
+  }
+]
+
+
+BDventas> db.Ventas.aggregate([
+|   { $match: { estado: "Pagada" } },
+|   {
+|     $group: {
+|       _id: "$idcliente",
+|       totalVentas: { $sum: "$importe" },
+|       operaciones: { $sum: 1 }
+|     }
+|   },
+|   { $sort: { totalVentas: -1 } },
+|   { $limit: 10 }
+| ])
+[
+  { _id: 81, totalVentas: 164180, operaciones: 20 },
+  { _id: 2491, totalVentas: 163360, operaciones: 20 },
+  { _id: 2051, totalVentas: 162960, operaciones: 20 },
+  { _id: 341, totalVentas: 162940, operaciones: 20 },
+  { _id: 2401, totalVentas: 162540, operaciones: 20 },
+  { _id: 1961, totalVentas: 162140, operaciones: 20 },
+  { _id: 251, totalVentas: 162120, operaciones: 20 },
+  { _id: 2311, totalVentas: 161720, operaciones: 20 },
+  { _id: 601, totalVentas: 161700, operaciones: 20 },
+  { _id: 1871, totalVentas: 161320, operaciones: 20 }
+]
+
+
+BDventas> db.Ventas.explain("executionStats").aggregate([
+|   { $match: { estado: "Pagada" } },
+|   {
+|     $group: {
+|       _id: "$idcliente",
+|       totalVentas: { $sum: "$importe" },
+|       operaciones: { $sum: 1 }
+|     }
+|   },
+|   { $sort: { totalVentas: -1 } },
+|   { $limit: 10 }
+| ])
+{
+  explainVersion: '1',
+  stages: [
+    {
+      '$cursor': {
+        queryPlanner: {
+          namespace: 'BDventas.Ventas',
+          indexFilterSet: false,
+          parsedQuery: { estado: { '$eq': 'Pagada' } },
+          queryHash: 'BF52B772',
+          planCacheKey: '84B884AC',
+          optimizationTimeMillis: 0,
+          maxIndexedOrSolutionsReached: false,
+          maxIndexedAndSolutionsReached: false,
+          maxScansToExplodeReached: false,
+          winningPlan: {
+            stage: 'PROJECTION_SIMPLE',
+            transformBy: { idcliente: 1, importe: 1, _id: 0 },
+            inputStage: {
+              stage: 'FETCH',
+              inputStage: {
+                stage: 'IXSCAN',
+                keyPattern: { estado: 1, fecha_venta: -1 },
+                indexName: 'idx_ventas_estado_fecha',
+                isMultiKey: false,
+                multiKeyPaths: { estado: [], fecha_venta: [] },
+                isUnique: false,
+                isSparse: false,
+                isPartial: false,
+                indexVersion: 2,
+                direction: 'forward',
+                indexBounds: {
+                  estado: [ '["Pagada", "Pagada"]' ],
+                  fecha_venta: [ '[MaxKey, MinKey]' ]
+                }
+              }
+            }
+          },
+          rejectedPlans: []
+        },
+        executionStats: {
+          executionSuccess: true,
+          nReturned: 35002,
+          executionTimeMillis: 105,
+          totalKeysExamined: 35002,
+          totalDocsExamined: 35002,
+          executionStages: {
+            stage: 'PROJECTION_SIMPLE',
+            nReturned: 35002,
+            executionTimeMillisEstimate: 20,
+            works: 35003,
+            advanced: 35002,
+            needTime: 0,
+            needYield: 0,
+            saveState: 37,
+            restoreState: 37,
+            isEOF: 1,
+            transformBy: { idcliente: 1, importe: 1, _id: 0 },
+            inputStage: {
+              stage: 'FETCH',
+              nReturned: 35002,
+              executionTimeMillisEstimate: 14,
+              works: 35003,
+              advanced: 35002,
+              needTime: 0,
+              needYield: 0,
+              saveState: 37,
+              restoreState: 37,
+              isEOF: 1,
+              docsExamined: 35002,
+              alreadyHasObj: 0,
+              inputStage: {
+                stage: 'IXSCAN',
+                nReturned: 35002,
+                executionTimeMillisEstimate: 1,
+                works: 35003,
+                advanced: 35002,
+                needTime: 0,
+                needYield: 0,
+                saveState: 37,
+                restoreState: 37,
+                isEOF: 1,
+                keyPattern: { estado: 1, fecha_venta: -1 },
+                indexName: 'idx_ventas_estado_fecha',
+                isMultiKey: false,
+                multiKeyPaths: { estado: [], fecha_venta: [] },
+                isUnique: false,
+                isSparse: false,
+                isPartial: false,
+                indexVersion: 2,
+                direction: 'forward',
+                indexBounds: {
+                  estado: [ '["Pagada", "Pagada"]' ],
+                  fecha_venta: [ '[MaxKey, MinKey]' ]
+                },
+                keysExamined: 35002,
+                seeks: 1,
+                dupsTested: 0,
+                dupsDropped: 0
+              }
+            }
+          }
+        }
+      },
+      nReturned: Long('35002'),
+      executionTimeMillisEstimate: Long('88')
+    },
+    {
+      '$group': {
+        _id: '$idcliente',
+        totalVentas: { '$sum': '$importe' },
+        operaciones: { '$sum': { '$const': 1 } }
+      },
+      maxAccumulatorMemoryUsageBytes: { totalVentas: Long('240000'), operaciones: Long('240000') },
+      totalOutputDataSizeBytes: Long('692500'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      numBytesSpilledEstimate: Long('0'),
+      spilledRecords: Long('0'),
+      nReturned: Long('2500'),
+      executionTimeMillisEstimate: Long('100')
+    },
+    {
+      '$sort': { sortKey: { totalVentas: -1 }, limit: Long('10') },
+      totalDataSizeSortedBytesEstimate: Long('2850'),
+      usedDisk: false,
+      spills: Long('0'),
+      spilledDataStorageSize: Long('0'),
+      nReturned: Long('10'),
+      executionTimeMillisEstimate: Long('100')
+    }
+  ],
+  serverInfo: {
+    host: '48e88c3e059c',
+    port: 27017,
+    version: '7.0.43',
+    gitVersion: 'ef5a7d3480b59feae13d564376129fc4ceee6177'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFrameworkControl: 'forceClassicEngine'
+  },
+  command: {
+    aggregate: 'Ventas',
+    pipeline: [
+      { '$match': { estado: 'Pagada' } },
+      {
+        '$group': {
+          _id: '$idcliente',
+          totalVentas: { '$sum': '$importe' },
+          operaciones: { '$sum': 1 }
+        }
+      },
+      { '$sort': { totalVentas: -1 } },
+      { '$limit': 10 }
+    ],
+    cursor: {},
+    '$db': 'BDventas'
+  },
+  ok: 1
+}

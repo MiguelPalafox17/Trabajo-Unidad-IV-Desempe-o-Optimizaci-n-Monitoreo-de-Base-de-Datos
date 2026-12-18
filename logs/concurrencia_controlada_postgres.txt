@@ -1,0 +1,85 @@
+--Sesion A
+bdventas=# SELECT pg_backend_pid();
+SELECT id, importe, estado FROM ventas WHERE id = 1;
+ pg_backend_pid
+----------------
+             44
+(1 row)
+
+Time: 33.343 ms
+ id | importe | estado
+----+---------+--------
+  1 |  901.19 | Pagada
+(1 row)
+
+Time: 27.823 ms
+
+
+bdventas=# BEGIN;
+UPDATE ventas SET importe = importe + 100 WHERE id = 1;
+BEGIN
+Time: 0.841 ms
+UPDATE 1
+Time: 35.441 ms
+
+-- Sesion B
+bdventas=# SELECT pg_backend_pid();
+ pg_backend_pid
+----------------
+           1146
+(1 row)
+
+
+-- Sesion A
+bdventas=*# SELECT pid, wait_event_type, wait_event, state, query
+FROM pg_stat_activity
+WHERE wait_event_type = 'Lock';
+ pid  | wait_event_type |  wait_event   | state  |                         query
+------+-----------------+---------------+--------+--------------------------------------------------------
+ 1116 | Lock            | transactionid | active | UPDATE ventas SET importe = importe + 50 WHERE id = 1;
+ 1133 | Lock            | tuple         | active | UPDATE ventas SET importe = importe + 50 WHERE id = 1;
+ 1146 | Lock            | tuple         | active | UPDATE ventas SET importe = importe + 50 WHERE id = 1;
+(3 rows)
+
+Time: 22.815 ms
+
+bdventas=*# SELECT pid, usename, state, wait_event_type, wait_event,
+       pg_blocking_pids(pid) AS bloqueado_por, query
+FROM pg_stat_activity
+WHERE datname = current_database()
+ORDER BY pid;
+ pid  | usename  | state  | wait_event_type |  wait_event   | bloqueado_por |                         query
+------+----------+--------+-----------------+---------------+---------------+--------------------------------------------------------
+   44 | postgres | active |                 |               | {}            | SELECT pid, wait_event_type, wait_event, state, query +
+      |          |        |                 |               |               | FROM pg_stat_activity                                 +
+      |          |        |                 |               |               | WHERE wait_event_type = 'Lock';
+ 1116 | postgres | active | Lock            | transactionid | {44}          | UPDATE ventas SET importe = importe + 50 WHERE id = 1;
+ 1133 | postgres | active | Lock            | tuple         | {1116}        | UPDATE ventas SET importe = importe + 50 WHERE id = 1;
+ 1146 | postgres | active | Lock            | tuple         | {1116,1133}   | UPDATE ventas SET importe = importe + 50 WHERE id = 1;
+(4 rows)
+
+Time: 19.332 ms
+
+bdventas=# BEGIN;
+UPDATE ventas SET importe = importe + 10 WHERE id = 1;
+BEGIN
+UPDATE 1
+bdventas=*# UPDATE ventas SET importe = importe + 10 WHERE id = 2;
+UPDATE 1
+bdventas=*#
+
+
+-- Sesion B
+bdventas=# BEGIN;
+UPDATE ventas SET importe = importe + 20 WHERE id = 2;
+BEGIN
+UPDATE 1
+bdventas=*# UPDATE ventas SET importe = importe + 20 WHERE id = 1;
+ERROR:  deadlock detected
+DETAIL:  Process 1254 waits for ShareLock on transaction 896; blocked by process 1230.
+Process 1230 waits for ShareLock on transaction 897; blocked by process 1254.
+HINT:  See server log for query details.
+CONTEXT:  while updating tuple (0,1) in relation "ventas"
+bdventas=!#
+
+

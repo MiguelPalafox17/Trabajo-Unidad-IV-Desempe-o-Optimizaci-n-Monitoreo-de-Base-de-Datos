@@ -1,0 +1,75 @@
+bdventas=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT *
+FROM ventas
+WHERE TO_CHAR(fecha_venta, 'YYYY-MM') = '2026-01'
+  AND estado = 'Pagada';
+
+                                                               QUERY PLAN                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on ventas  (cost=0.00..1422.00 rows=125 width=36) (actual time=9.036..70.855 rows=1128 loops=1)
+   Filter: (((estado)::text = 'Pagada'::text) AND (to_char((fecha_venta)::timestamp with time zone, 'YYYY-MM'::text) = '2026-01'::text))
+   Rows Removed by Filter: 48872
+   Buffers: shared hit=422
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 1.437 ms
+ Execution Time: 71.748 ms
+(8 rows)
+
+
+bdventas=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, idcliente, fecha_venta, importe
+FROM ventas
+WHERE fecha_venta >= DATE '2026-01-01'
+  AND fecha_venta <  DATE '2026-02-01'
+  AND estado = 'Pagada';
+                                                          QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on ventas  (cost=0.00..1297.00 rows=1115 width=19) (actual time=0.016..13.719 rows=1128 loops=1)
+   Filter: ((fecha_venta >= '2026-01-01'::date) AND (fecha_venta < '2026-02-01'::date) AND ((estado)::text = 'Pagada'::text))
+   Rows Removed by Filter: 48872
+   Buffers: shared hit=422
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.335 ms
+ Execution Time: 13.880 ms
+(8 rows)
+
+
+bdventas=# SELECT relname, n_live_tup, n_dead_tup, last_analyze, last_autoanalyze
+FROM pg_stat_user_tables
+WHERE relname = 'ventas';
+ relname | n_live_tup | n_dead_tup | last_analyze |       last_autoanalyze
+---------+------------+------------+--------------+-------------------------------
+ ventas  |      50000 |          0 |              | 2026-12-15 17:57:53.058819+00
+(1 row)
+
+
+bdventas=# ANALYZE ventas;
+ANALYZE
+bdventas=# SELECT relname, n_live_tup, n_dead_tup, last_analyze, last_autoanalyze
+FROM pg_stat_user_tables
+WHERE relname = 'ventas';
+ relname | n_live_tup | n_dead_tup |         last_analyze          |       last_autoanalyze
+---------+------------+------------+-------------------------------+-------------------------------
+ ventas  |      50000 |          0 | 2026-12-15 18:12:12.293237+00 | 2026-12-15 17:57:53.058819+00
+(1 row)
+
+
+bdventas=# EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, idcliente, fecha_venta, importe
+FROM ventas
+WHERE fecha_venta >= DATE '2026-01-01'
+  AND fecha_venta <  DATE '2026-02-01'
+  AND estado = 'Pagada';
+                                                          QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on ventas  (cost=0.00..1297.00 rows=1078 width=19) (actual time=0.014..8.415 rows=1128 loops=1)
+   Filter: ((fecha_venta >= '2026-01-01'::date) AND (fecha_venta < '2026-02-01'::date) AND ((estado)::text = 'Pagada'::text))
+   Rows Removed by Filter: 48872
+   Buffers: shared hit=422
+ Planning:
+   Buffers: shared hit=19
+ Planning Time: 0.268 ms
+ Execution Time: 8.540 ms
+(8 rows)
